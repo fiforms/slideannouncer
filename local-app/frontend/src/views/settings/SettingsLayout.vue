@@ -15,7 +15,7 @@ const route = useRoute()
 // category items it browses as focus moves down the rail, and navZone
 // says which pane currently has focus so it can be tinted.
 //
-// The product's own entries (`sub` ones are indented under Advanced) come
+// The product's own entries (`sub: true` ones are indented under Advanced, `sub: 2` once more) come
 // from product.railCategories() — see product.js.
 const categories = computed(() => [
   { path: '/settings/about', label: t('settingsLayout.about') },
@@ -39,7 +39,7 @@ onMounted(product.loadSettings)
           :key="cat.path"
           :to="cat.path"
           class="rail-item"
-          :class="{ 'rail-item--active': route.meta.railPath === cat.path, 'rail-item--sub': cat.sub }"
+          :class="{ 'rail-item--active': route.meta.railPath === cat.path, 'rail-item--sub': cat.sub === true, 'rail-item--sub2': cat.sub === 2 }"
           :data-rail-path="cat.path"
         >
           {{ cat.label }}
@@ -111,6 +111,11 @@ nav {
   margin-left: 1.5rem;
   padding: 0.65rem 1rem;
   font-size: 0.95rem;
+}
+.rail-item--sub2 {
+  margin-left: 3rem;
+  padding: 0.55rem 1rem;
+  font-size: 0.9rem;
 }
 .rail-item--active {
   background: var(--panel);
