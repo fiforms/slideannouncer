@@ -330,7 +330,7 @@ async function updateNow() {
 
     <section class="tile panel">
       <div class="panel-title"><h2>{{ t('settings.system.audioOutput') }}</h2></div>
-      <div class="actions">
+      <div class="actions actions--stacked">
         <button
           v-for="choice in audioChoices"
           :key="choice.value"
@@ -418,6 +418,10 @@ async function updateNow() {
   display: flex;
   gap: 1rem;
   margin-top: 0.35rem;
+}
+.actions--stacked {
+  flex-direction: column;
+  gap: 0.75rem;
 }
 .progress-block { margin-bottom: 0.6rem; }
 .row {
